@@ -1,0 +1,13 @@
+/.vs
+
+/extinct-animals-mvp-api/obj
+/extinct-animals-mvp-api/bin
+
+/Data/obj
+/Data/bin
+
+/Domain/obj
+/Domain/bin
+
+/Services/obj
+/Services/bin
