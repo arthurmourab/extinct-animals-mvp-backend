@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Data.Mappings;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Data
@@ -10,5 +11,16 @@ namespace Data
         }
 
         public DbSet<Animal> Animals { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Aplica o mapeamento do Animal
+            modelBuilder.ApplyConfiguration(new AnimalMap());
+
+            // Se tiver outros maps, aplique aqui
+            // modelBuilder.ApplyConfiguration(new OutraEntidadeMap());
+        }
     }
 }
