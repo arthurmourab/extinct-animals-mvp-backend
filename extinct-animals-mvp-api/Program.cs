@@ -1,4 +1,6 @@
-﻿using Services.Extensions;
+﻿using Data;
+using Microsoft.EntityFrameworkCore;
+using Services.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,5 +44,21 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Aplicar migrations automaticamente ao iniciar
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<MyDbContext>();
+        context.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Erro ao aplicar migrations: {Message}", ex.Message);
+    }
+}
 
 app.Run();
