@@ -9,6 +9,6 @@ namespace Domain.Interfaces.Services
         Task<Animal> GetFavoriteAnimalByNameAsync(string binomialName);
         Task<IEnumerable<Animal>> GetAllFavoritesAnimalsAsync();
         Task<bool> DeleteFavoriteAnimalByIdAsync(long id);
-
+        Task<Animal> PatchFavoriteAnimalNicknameAsync(long id, string nickname);
     }
 }

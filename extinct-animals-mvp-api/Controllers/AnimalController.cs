@@ -63,6 +63,17 @@ namespace extinct_animals_mvp_api.Controllers
 
             catch (Exception ex)
             {
+                if (ex.Message == "Animal not found")
+                {
+                    return StatusCode(404, new ApiResponse
+                    {
+                        StatusCode = 404,
+                        Success = false,
+                        Message = "An error occurred while retrieving the animal.",
+                        Data = ex.Message
+                    });
+                }
+
                 return StatusCode(500, new ApiResponse
                 {
                     StatusCode = 500,
@@ -104,16 +115,59 @@ namespace extinct_animals_mvp_api.Controllers
         }
 
         [HttpDelete]
-        public async Task<ActionResult<ApiResponse>> DeleteFavoriteAnimalByIdAsync(long id)
+        [Route("{id}")]
+        public async Task<ActionResult<ApiResponse>> DeleteFavoriteAnimalByIdAsync([FromRoute] long id)
         {
             try
             {
                 var response = await _animalService.DeleteFavoriteAnimalByIdAsync(id);
+                if (response)
+                {
+                    return Ok(new ApiResponse
+                    {
+                        StatusCode = 200,
+                        Success = true,
+                        Message = "Animal deleted successfully",
+                        Data = response
+                    });
+                }
+
+                return StatusCode(404, new ApiResponse
+                {
+                    StatusCode = 404,
+                    Success = true,
+                    Message = "Animal not found",
+                    Data = response
+                });
+
+
+            }
+
+            catch (Exception ex)
+            {
+                return StatusCode(500, new ApiResponse
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "An error occurred while deleting the animal.",
+                    Data = ex.Message
+                });
+            }
+        }
+
+        [HttpPatch]
+        [Route("{id}")]
+        public async Task<ActionResult<ApiResponse>> PatchFavoriteAnimalNicknameAsync([FromRoute] long id, [FromBody] string nickname)
+        {
+            try
+            {
+                var response = await _animalService.PatchFavoriteAnimalNicknameAsync(id, nickname);
+
                 return Ok(new ApiResponse
                 {
                     StatusCode = 200,
                     Success = true,
-                    Message = "Animal deleted successfully",
+                    Message = "Animals updated successfully",
                     Data = response
                 });
 
@@ -125,7 +179,7 @@ namespace extinct_animals_mvp_api.Controllers
                 {
                     StatusCode = 500,
                     Success = false,
-                    Message = "An error occurred while deleting the animal.",
+                    Message = "An error occurred while updating the animal.",
                     Data = ex.Message
                 });
             }

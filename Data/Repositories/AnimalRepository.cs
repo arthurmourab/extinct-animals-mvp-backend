@@ -42,5 +42,18 @@ namespace Data.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<Animal> PatchFavoriteAnimalNicknameAsync(long id, string nickname)
+        {
+            var animal = await _context.Animals.FindAsync(id);
+            if (animal == null)
+            {
+                throw new Exception("Animal not found");
+            }
+            animal.Nickname = nickname;
+            _context.Animals.Update(animal);
+            await _context.SaveChangesAsync();
+            return animal;
+        }
     }
 }

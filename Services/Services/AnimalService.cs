@@ -34,6 +34,11 @@ namespace Services.Services
             return await _animalRepository.DeleteFavoriteAnimalByIdAsync(id);
         }
 
+        public async Task<Animal> PatchFavoriteAnimalNicknameAsync(long id, string nickname)
+        {
+            return await _animalRepository.PatchFavoriteAnimalNicknameAsync(id, nickname);
+        }
+
         private Animal MapAnimalDtoToEntity(AnimalDto animalDto)
         {
             return new Animal
