@@ -39,27 +39,8 @@ docker-compose down
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/favorites` | Lista todos os favoritos |
-| GET | `/api/favorites/{id}` | Busca favorito por ID |
-| POST | `/api/favorites` | Adiciona favorito |
-| PUT | `/api/favorites/{id}` | Atualiza favorito |
-| DELETE | `/api/favorites/{id}` | Remove favorito |
-
-### Exemplo de Requisição
-```json
-POST /api/favorites
-{
-  "animalId": 42,
-  "nickname": "T-Rex Favorito"
-}
-```
-
-### Exemplo de Resposta
-```json
-{
-  "id": 1,
-  "animalId": 42,
-  "nickname": "T-Rex Favorito",
-  "createdAt": "2024-12-21T10:30:00Z"
-}
-```
+| GET | `/v0/animal/all` | Lista todos os favoritos |
+| GET | `/v0/animal/` | Busca favorito por nome (nos parâmetros) |
+| POST | `/v0/animal` | Adiciona favorito |
+| PATCH | `/v0/animal/{id}` | Atualiza favorito |
+| DELETE | `/v0/animal/{id}` | Remove favorito |
