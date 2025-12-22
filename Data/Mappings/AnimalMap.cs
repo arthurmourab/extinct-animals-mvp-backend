@@ -10,7 +10,7 @@ namespace Data.Mappings
             builder.ToTable("animals", "public");
 
             builder.HasKey(a => a.Id);
-            builder.Property(u => u.Id).HasColumnType("long").HasConversion<long>().HasColumnName("id").ValueGeneratedOnAdd();
+            builder.Property(u => u.Id).HasColumnType("bigint").HasColumnName("id").ValueGeneratedOnAdd();
             builder.Property(a => a.Nickname).HasColumnName("nickname").HasMaxLength(255);
             builder.Property(a => a.BinomialName).HasColumnName("binomial_name").IsRequired().HasMaxLength(255);
             builder.Property(a => a.CommonName).HasColumnName("common_name").IsRequired().HasMaxLength(255);
