@@ -19,7 +19,7 @@ Backend que permite aos usuários salvar, visualizar, editar e remover animais e
 1. **Clone o repositório**
 ```bash
 git clone <url-do-repositorio>
-cd extinct-animals-backend
+cd extinct-animals-mvp-api
 ```
 
 2. **Suba os containers**
