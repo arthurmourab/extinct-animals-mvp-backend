@@ -28,7 +28,7 @@ docker-compose up -d
 ```
 
 3. **Acesse a API**
-- API: `http://localhost:5000`
+- API: `http://localhost:44398/v0/`
 
 ### Parar a aplicação
 ```bash
